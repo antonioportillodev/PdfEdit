@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PapaPDF - Formularios Interactivos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>PapaPDF</h1>
+        <p>Sube una imagen, detecta campos y rellena el formulario.</p>
+      </div>
+      <button id="btnMenuToggle" class="btn ghost menu-toggle" aria-expanded="false">
+        Menú
+      </button>
+      <div class="actions">
+        <label class="btn">
+          <input id="fileInput" type="file" accept="image/*" />
+          Subir imagen
+        </label>
+        <button id="btnTextMode" class="btn ghost" disabled>T Texto</button>
+        <button id="btnCheckMode" class="btn ghost" disabled>V Checkbox</button>
+        <button id="btnSave" class="btn secondary" disabled>Guardar plantilla</button>
+        <button id="btnExportTemplate" class="btn secondary" disabled>
+          Guardar plantilla (archivo)
+        </button>
+        <button id="btnImportTemplate" class="btn secondary">
+          Cargar plantilla (archivo)
+        </button>
+        <button id="btnClear" class="btn ghost" disabled>Limpiar campos</button>
+        <button id="btnExportImage" class="btn secondary" disabled>Guardar imagen</button>
+        <button id="btnExportPdf" class="btn secondary" disabled>Guardar PDF</button>
+        <button id="btnShare" class="btn secondary" disabled>Compartir</button>
+        <button id="btnPrint" class="btn" disabled>Imprimir</button>
+        <input
+          id="templateFileInput"
+          type="file"
+          accept=".json,application/json,text/json"
+          hidden
+        />
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <h2>Vista del formulario</h2>
+        <div id="canvasWrapper" class="canvas-wrapper">
+          <canvas id="imageCanvas"></canvas>
+          <div id="overlay" class="overlay"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Plantillas guardadas</h2>
+        <div id="templates" class="templates"></div>
+        <p class="hint">
+          Las plantillas se guardan en tu navegador y podrás reutilizarlas
+          cuando quieras.
+        </p>
+      </section>
+    </main>
+
+    <section class="panel help">
+      <h2>Cómo funciona</h2>
+      <ul>
+        <li>Sube una imagen del formulario.</li>
+        <li>Usa “T” para dibujar campos de texto.</li>
+        <li>Usa “V” para dibujar checkboxes.</li>
+        <li>Marca los cuadros y escribe en los campos.</li>
+        <li>Guarda la plantilla y reutilízala.</li>
+        <li>Usa “Compartir” para enviar la plantilla a otra persona.</li>
+        <li>Imprime cuantas veces necesites.</li>
+      </ul>
+      <p class="hint">
+        Puedes arrastrar cualquier campo para ajustarlo. Presiona Escape para
+        salir del modo de dibujo.
+      </p>
+      <p class="hint">
+        Para enlaces cortos de compartir, inicia el servidor local
+        `node server.js`.
+      </p>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
